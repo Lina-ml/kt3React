@@ -169,9 +169,15 @@ export default new (class ProductController {
     try {
       const { id } = req.params;
       const product = await Product.findByIdAndDelete(id);
+
+      if (!product) {
+        return res.status(404).json({ message: "Товар не найден" });
+      }
+
       res.status(200).json(product);
     } catch (err) {
       console.log("Ошибка при удалении товара: " + err);
+      res.status(500).json({ message: "Ошибка при удалении товара" });
     }
   }
 
